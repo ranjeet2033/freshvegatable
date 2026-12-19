@@ -238,9 +238,76 @@
                                         <div><small>Fiber</small><strong>{{ $meal->fiber ?? '4g' }}</strong></div>
                                     </div>
 
-                                    <div class="d-flex align-items-center justify-content-between mt-auto pt-1">
+                                    <div class="d-flex align-items-center justify-content-between mt-auto pt-1 gap-1">
                                         <div class="fw-bold fs-5 text-dark">
                                             ₹{{ number_format($finalPrice, 0) }}
                                             @if($meal->sale_price)
                                                 <strike class="text-muted fs-6 fw-normal ms-1">₹{{ number_format($meal->price, 0) }}</strike>
-  
+                                            @endif
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1">
+                                            <a href="https://wa.me/{{ \App\Models\Setting::whatsappNumber() }}?text={{ urlencode("Hi Healthy Meal! I want to order:\n* {$meal->name} x 1 (₹" . number_format($finalPrice, 0) . ")") }}"
+                                               target="_blank" rel="noopener noreferrer"
+                                               class="btn rounded-circle p-0 d-inline-flex align-items-center justify-content-center text-white"
+                                               style="width:30px;height:30px;background:#25D366;"
+                                               title="Order on WhatsApp">
+                                                <i class="bi bi-whatsapp"></i>
+                                            </a>
+                                            <button type="button"
+                                                class="btn btn-success rounded-pill px-2 px-sm-3 py-1 fw-semibold btn-sm d-inline-flex align-items-center gap-1"
+                                                onclick="hmAddToCart({{ $meal->id }}, '{{ addslashes($meal->name) }}', this)">
+                                                <i class="bi bi-plus-lg"></i> Add
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <div class="mt-4 d-flex justify-content-center">
+                    {{ $products->links() }}
+                </div>
+            @endif
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+async function hmAddToCart(productId, name, btn) {
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+    try {
+        const res = await fetch('{{ route("cart.add") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({ product_id: productId, quantity: 1 })
+        });
+        const data = await res.json();
+        if (data.success) {
+            document.querySelectorAll('[data-cart-badge]').forEach(b => {
+                b.textContent = data.cart_count;
+                b.style.display = data.cart_count > 0 ? 'flex' : 'none';
+            });
+            btn.innerHTML = '<i class="bi bi-check2"></i> Added';
+            setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 1200);
+        } else {
+            alert(data.message || 'Could not add meal');
+            btn.innerHTML = orig;
+            btn.disabled = false;
+        }
+    } catch (e) {
+        btn.innerHTML = orig;
+        btn.disabled = false;
+    }
+}
+</script>
+@endpush
+@endsection

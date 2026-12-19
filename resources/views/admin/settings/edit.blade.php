@@ -40,15 +40,22 @@
             <!-- Site Email -->
             <div class="space-y-1.5">
                 <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Support Email</label>
-                <input type="email" name="site_email" value="{{ $settings['site_email'] ?? 'support@Healthy Meal.com' }}" placeholder="support@Healthy Meal.com"
+                <input type="email" name="site_email" value="{{ $settings['site_email'] ?? 'support@healthymeal.in' }}" placeholder="support@healthymeal.in"
                        class="w-full border border-slate-200 focus:ring-1 focus:ring-[#C49A6C] focus:border-[#C49A6C] rounded-xl text-sm px-4 py-2.5 bg-white">
             </div>
 
             <!-- Site Phone -->
             <div class="space-y-1.5">
                 <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Support Phone</label>
-                <input type="text" name="site_phone" value="{{ $settings['site_phone'] ?? '+1-800-555-0199' }}" placeholder="+1-800-555-0199"
+                <input type="text" name="site_phone" value="{{ $settings['site_phone'] ?? '+91-9876543210' }}" placeholder="+91-9876543210"
                        class="w-full border border-slate-200 focus:ring-1 focus:ring-[#C49A6C] focus:border-[#C49A6C] rounded-xl text-sm px-4 py-2.5 bg-white">
+            </div>
+
+            <!-- WhatsApp Order Number -->
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold text-emerald-700 uppercase tracking-wider block"><i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp Order Number (with country code)</label>
+                <input type="text" name="whatsapp_number" value="{{ $settings['whatsapp_number'] ?? '919876543210' }}" placeholder="e.g. 919876543210"
+                       class="w-full border border-emerald-200 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 rounded-xl text-sm px-4 py-2.5 bg-white">
             </div>
 
             <!-- Site Address -->

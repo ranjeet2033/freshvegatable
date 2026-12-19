@@ -1057,14 +1057,26 @@
                                         <strike class="text-muted fw-normal" style="font-size: 0.75rem;">₹{{ number_format($meal->price, 0) }}</strike>
                                     @endif
                                 </div>
-                                <button
-                                    type="button"
-                                    class="hm-add-circle"
-                                    style="width:30px;height:30px;font-size:1rem;"
-                                    @click="addMeal({{ $meal->id }}, '{{ addslashes($meal->name) }}')"
-                                >
-                                    <i class="bi bi-plus"></i>
-                                </button>
+                                <div class="d-flex align-items-center gap-1">
+                                    <a
+                                        href="https://wa.me/{{ \App\Models\Setting::whatsappNumber() }}?text={{ urlencode("Hi Healthy Meal! I want to order:\n* {$meal->name} x 1 (₹" . number_format($finalPrice, 0) . ")") }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="hm-add-circle"
+                                        style="width:30px;height:30px;font-size:0.85rem;background:#25D366;text-decoration:none;"
+                                        title="Order {{ $meal->name }} on WhatsApp"
+                                    >
+                                        <i class="bi bi-whatsapp"></i>
+                                    </a>
+                                    <button
+                                        type="button"
+                                        class="hm-add-circle"
+                                        style="width:30px;height:30px;font-size:1rem;"
+                                        @click="addMeal({{ $meal->id }}, '{{ addslashes($meal->name) }}')"
+                                    >
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1168,7 +1180,17 @@
                                 @endif
                             </div>
 
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-1">
+                                <a
+                                    href="https://wa.me/{{ \App\Models\Setting::whatsappNumber() }}?text={{ urlencode("Hi Healthy Meal! I want to order:\n* {$meal->name} x 1 (₹" . number_format($finalPrice, 0) . ")\nMacros: {$meal->calories} kcal | {$meal->protein} Protein") }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="hm-add-circle"
+                                    style="background:#25D366;font-size:0.9rem;text-decoration:none;"
+                                    title="Order {{ $meal->name }} directly on WhatsApp"
+                                >
+                                    <i class="bi bi-whatsapp"></i>
+                                </a>
                                 <template x-if="(cartQty[{{ $meal->id }}] || 0) > 0">
                                     <div class="hm-qty-pill">
                                         <button type="button" @click="updateQty({{ $meal->id }}, -1)">-</button>

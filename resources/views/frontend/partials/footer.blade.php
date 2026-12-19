@@ -85,6 +85,11 @@
                 <div class="small" style="color: #a7f3d0;">
                     <i class="bi bi-envelope me-1"></i> {{ $supportEmail }}
                 </div>
+                <div class="small mt-1">
+                    <a href="https://wa.me/{{ \App\Models\Setting::whatsappNumber() }}?text={{ urlencode('Hi Healthy Meal! I want to order fresh gym meals.') }}" target="_blank" rel="noopener noreferrer" class="d-inline-flex align-items-center gap-1">
+                        <i class="bi bi-whatsapp"></i> Order on WhatsApp
+                    </a>
+                </div>
                 @if(!empty($supportPhone))
                     <div class="small mt-1" style="color: #a7f3d0;">
                         <i class="bi bi-telephone me-1"></i> {{ $supportPhone }}
@@ -110,3 +115,5 @@
         </div>
     </div>
 </footer>
+
+@include('frontend.partials.whatsapp_float')

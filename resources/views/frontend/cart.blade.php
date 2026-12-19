@@ -126,6 +126,19 @@
                             <a href="{{ route('checkout.index') }}" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-2.5 rounded-xl tracking-wider text-[11px] transition-all duration-300 shadow-md cursor-pointer hover:shadow-lg transform hover:-translate-y-0.5 flex items-center justify-center gap-1">
                                 Proceed to Checkout <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
+
+                            @php
+                                $waLines = ["Hi Healthy Meal! I want to place an order:"];
+                                foreach ($cart as $cItem) {
+                                    $lineTotal = round($cItem['price'] * $cItem['quantity']);
+                                    $waLines[] = "• {$cItem['name']} x {$cItem['quantity']} = ₹{$lineTotal}";
+                                }
+                                $waLines[] = "Total: ₹" . number_format($total, 0);
+                                $waCartUrl = 'https://wa.me/' . \App\Models\Setting::whatsappNumber() . '?text=' . urlencode(implode("\n", $waLines));
+                            @endphp
+                            <a href="{{ $waCartUrl }}" target="_blank" rel="noopener noreferrer" class="w-full mt-2.5 text-white font-bold py-2.5 rounded-xl tracking-wider text-[11px] transition-all duration-300 shadow-md flex items-center justify-center gap-1.5" style="background-color: #25D366;">
+                                <i class="bi bi-whatsapp text-sm"></i> Order Directly on WhatsApp
+                            </a>
                         </div>
                     </div>
                 @endif

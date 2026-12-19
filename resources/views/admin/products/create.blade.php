@@ -47,14 +47,14 @@
 
             <!-- Price -->
             <div class="space-y-1.5">
-                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Regular Price ($) *</label>
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Regular Price (₹) *</label>
                 <input type="number" name="price" step="0.01" min="0" value="{{ old('price') }}" required placeholder="e.g. 250.00"
                        class="w-full border border-slate-200 focus:ring-1 focus:ring-[#C49A6C] focus:border-[#C49A6C] rounded-xl text-sm px-4 py-2.5">
             </div>
 
             <!-- Sale Price -->
             <div class="space-y-1.5">
-                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Sale Price ($) (Optional)</label>
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Sale Price (₹) (Optional)</label>
                 <input type="number" name="sale_price" step="0.01" min="0" value="{{ old('sale_price') }}" placeholder="e.g. 199.00"
                        class="w-full border border-slate-200 focus:ring-1 focus:ring-[#C49A6C] focus:border-[#C49A6C] rounded-xl text-sm px-4 py-2.5">
             </div>
@@ -88,8 +88,52 @@
                       class="w-full border border-slate-200 focus:ring-1 focus:ring-[#C49A6C] focus:border-[#C49A6C] rounded-xl text-sm px-4 py-2.5">{{ old('description') }}</textarea>
         </div>
 
+        <!-- Gym Nutrition & Macros -->
+        <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100 space-y-4">
+            <h4 class="font-bold text-emerald-900 text-xs uppercase tracking-wider">Gym Nutrition &amp; Macros</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 block mb-1">Calories (Kcal)</label>
+                    <input type="number" name="calories" min="0" value="{{ old('calories', 280) }}" placeholder="280"
+                           class="w-full border border-slate-200 rounded-xl text-sm px-3 py-2 bg-white">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 block mb-1">Protein</label>
+                    <input type="text" name="protein" value="{{ old('protein', '25g') }}" placeholder="e.g. 25g"
+                           class="w-full border border-slate-200 rounded-xl text-sm px-3 py-2 bg-white">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 block mb-1">Carbs</label>
+                    <input type="text" name="carbs" value="{{ old('carbs', '22g') }}" placeholder="e.g. 22g"
+                           class="w-full border border-slate-200 rounded-xl text-sm px-3 py-2 bg-white">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 block mb-1">Fat</label>
+                    <input type="text" name="fat" value="{{ old('fat', '8g') }}" placeholder="e.g. 8g"
+                           class="w-full border border-slate-200 rounded-xl text-sm px-3 py-2 bg-white">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-slate-600 block mb-1">Fiber</label>
+                    <input type="text" name="fiber" value="{{ old('fiber', '5g') }}" placeholder="e.g. 5g"
+                           class="w-full border border-slate-200 rounded-xl text-sm px-3 py-2 bg-white">
+                </div>
+            </div>
+        </div>
+
         <!-- Checkbox Switches -->
-        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100 grid grid-cols-2 md:grid-cols-3 gap-4">
+            <label class="flex items-center space-x-3 cursor-pointer">
+                <input type="checkbox" name="is_veg" value="1" @checked(old('is_veg', true))
+                       class="rounded border-slate-350 text-emerald-600 focus:ring-emerald-600 h-4.5 w-4.5">
+                <span class="text-sm font-semibold text-emerald-700">Pure Veg</span>
+            </label>
+
+            <label class="flex items-center space-x-3 cursor-pointer">
+                <input type="checkbox" name="is_special" value="1" @checked(old('is_special'))
+                       class="rounded border-slate-350 text-[#C49A6C] focus:ring-[#C49A6C] h-4.5 w-4.5">
+                <span class="text-sm font-semibold text-slate-700">Today's Special</span>
+            </label>
+
             <label class="flex items-center space-x-3 cursor-pointer">
                 <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured'))
                        class="rounded border-slate-350 text-[#C49A6C] focus:ring-[#C49A6C] h-4.5 w-4.5">

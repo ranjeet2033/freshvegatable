@@ -113,6 +113,10 @@
                     <button type="button" class="btn btn-dark rounded-pill px-4 py-2 fw-bold" onclick="hmDetailAdd({{ $product->id }}, true)">
                         Order Now
                     </button>
+
+                    <button type="button" class="btn rounded-pill px-4 py-2 fw-bold text-white d-inline-flex align-items-center gap-2" style="background:#25D366;" onclick="hmOrderWhatsApp('{{ addslashes($product->name) }}', {{ $finalPrice }})">
+                        <i class="bi bi-whatsapp"></i> Order on WhatsApp
+                    </button>
                 </div>
 
                 <div class="d-flex flex-wrap gap-3 small text-muted pt-2 border-top">
@@ -172,6 +176,13 @@ async function hmDetailAdd(productId, isBuyNow) {
     } else {
         alert(data.message || 'Could not add meal.');
     }
+}
+
+function hmOrderWhatsApp(mealName, unitPrice) {
+    const qty = parseInt(document.getElementById('hm-qty').value) || 1;
+    const total = Math.round(unitPrice * qty);
+    const msg = `Hi Healthy Meal! I want to order:\n* ${mealName} x ${qty} = ₹${total}`;
+    window.open(`https://wa.me/{{ \App\Models\Setting::whatsappNumber() }}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 }
 </script>
 @endpush

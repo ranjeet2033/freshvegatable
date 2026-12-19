@@ -87,6 +87,7 @@
 
                             <!-- Card Tab -->
                             <div x-show="tab === 'card'" class="space-y-4">
+                                @if(!empty($intent))
                                 <form id="payment-form" action="{{ route('payment-methods.store') }}" method="POST">
                                     @csrf
                                     <input type="hidden" name="payment_method_id" id="payment_method_id">
@@ -103,6 +104,11 @@
                                         <i class="fa-solid fa-lock text-xs"></i> Save Card Securely
                                     </button>
                                 </form>
+                                @else
+                                    <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-medium">
+                                        <i class="fa-solid fa-circle-info mr-1"></i> Saved card vault is optional. You can pay seamlessly at checkout using <strong>UPI, Cashfree, COD, or WhatsApp</strong>.
+                                    </div>
+                                @endif
                             </div>
 
                             <!-- Bank Account Tab -->
@@ -125,6 +131,7 @@
     </div>
 @endsection
 
+@if(!empty($intent))
 @push('scripts')
 <script src="https://js.stripe.com/v3/"></script>
 <script>
@@ -184,3 +191,4 @@
     });
 </script>
 @endpush
+@endif

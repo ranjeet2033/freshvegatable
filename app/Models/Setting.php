@@ -37,4 +37,14 @@ class Setting extends Model
             return $default;
         }
     }
+
+    public static function whatsappNumber(): string
+    {
+        $raw = self::get('whatsapp_number') ?: self::get('contact_phone', '919876543210');
+        $digits = preg_replace('/\D+/', '', (string) $raw);
+        if (strlen($digits) === 10) {
+            $digits = '91' . $digits;
+        }
+        return $digits ?: '919876543210';
+    }
 }
